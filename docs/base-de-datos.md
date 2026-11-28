@@ -34,7 +34,7 @@ Desde la raíz del repositorio, autentica la CLI de Supabase y enlaza el proyect
 ```bash
 supabase login
 supabase link --project-ref REFERENCIA_DEL_PROYECTO
-supabase db push --include-seed
+supabase db push --remote --include-seed
 ```
 
 Crea el rol `nebula_builder` y asígnale `nebula_catalog_reader` con las instrucciones de arriba. Desde **Connect → Session pooler**, copia el host y el puerto del proyecto y usa el usuario `nebula_builder.REFERENCIA_DEL_PROYECTO` con su propia contraseña.
@@ -43,9 +43,11 @@ Crea el rol `nebula_builder` y asígnale `nebula_catalog_reader` con las instruc
 DATABASE_URL=postgresql://nebula_builder.REFERENCIA_DEL_PROYECTO:CONTRASENA@HOST_DEL_POOLER:5432/postgres
 ```
 
-En Cloudflare Pages, guarda `DATABASE_URL` como variable cifrada para la compilación de producción. Las conexiones remotas usan TLS con verificación. Si el servidor requiere una autoridad certificadora específica, proporciona el contenido PEM en `DATABASE_CA`. La compilación de `main` en Cloudflare requiere PostgreSQL. `CATALOG_REQUIRE_DATABASE=true` aplica el mismo requisito en otros entornos.
+Descarga el certificado raíz desde **Database Settings → SSL Configuration** en Supabase. Para compilar en local, agrega `DATABASE_CA` al `.env` y pega el PEM completo entre comillas dobles. [Documentación de TLS de Supabase](https://supabase.com/docs/guides/platform/ssl-enforcement)
 
-Guías oficiales de [migraciones en Supabase](https://supabase.com/docs/guides/deployment/database-migrations), [conexión PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres) y [roles mediante el pooler](https://supabase.com/kb/troubleshooting/password-authentication-failed).
+En Cloudflare Pages, guarda `DATABASE_URL` como secreto de producción y el PEM como variable `DATABASE_CA`. Astro usa ambos valores para conectar al pooler con TLS y verificar su certificado. La compilación de `main` en Cloudflare requiere PostgreSQL. `CATALOG_REQUIRE_DATABASE=true` aplica el mismo requisito en otros entornos.
+
+[Migraciones en Supabase](https://supabase.com/docs/guides/deployment/database-migrations) · [Conexión PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Roles mediante el pooler](https://supabase.com/kb/troubleshooting/password-authentication-failed)
 
 ## Vista local con datos de referencia
 

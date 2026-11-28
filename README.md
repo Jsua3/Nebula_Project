@@ -35,7 +35,10 @@ Para el primer lanzamiento, crea el proyecto de [Supabase](https://supabase.com/
 | Comando de compilación | `npm run build` |
 | Carpeta de salida | `dist` |
 | Variable cifrada de producción | `DATABASE_URL` con el rol de lectura |
+| Variable de producción | `DATABASE_CA` con el certificado raíz de Supabase en formato PEM |
 | Variable de vista previa | `CATALOG_SOURCE=fixture` o una conexión a la base de pruebas |
+
+En **Settings → Variables and Secrets → Production**, pega el contenido completo de `prod-ca-2021.crt` en `DATABASE_CA`, incluidas las líneas de inicio y fin. El certificado es público. [Certificado raíz de Supabase](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt)
 
 La compilación de producción lee PostgreSQL y genera una copia estática del catálogo. Para publicar un cambio de precios o productos, vuelve a desplegar desde Cloudflare Pages. Los visitantes consultan la copia publicada aunque la base de datos esté temporalmente pausada. La dirección gratuita se asigna bajo `.pages.dev`.
 
